@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo.png">
+<title>Lẩu cay Má La – Đặt bàn & Quản lý nhà hàng</title>
+<meta name="claude:search" content="Website nhà hàng Lẩu cay Má La gồm hai phần: trang khách hàng để xem thực đơn, thêm món tạm tính, đặt bàn, đánh giá, đọc bài viết, quản lý hồ sơ và trò chuyện với chatbot; và trang quản lý (admin) với dashboard, quản lý đặt bàn, khách hàng, sản phẩm, combo, voucher, bàn, hóa đơn, nhân viên, đánh giá, bài viết, báo cáo, truy vấn dữ liệu và nhật ký hoạt động. Giao diện tông đỏ rượu vang và vàng, giống một hệ thống đặt bàn kiểu PasGo kết hợp phần mềm POS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b5121b;--red2:#7d0a10;--gold:#ffb627;--char:#1a1212;--bg:light-dark(#fbf7f2,#140e0e);--card:light-dark(#fff,#221414);--ink:light-dark(#2a1a1a,#f5ebe6);--mut:light-dark(#7a6a66,#b8a6a0);--line:light-dark(#eadfd8,#3a2626);--soft:light-dark(#f4ece6,#2c1a1a);--ok:#1f8a4c;--warn:#c27c0e;--bad:#c0392b;--info:#2563a8;--abg:light-dark(#f4f5f7,#121012);--acard:light-dark(#fff,#1d1a1d);--aline:light-dark(#e6e7eb,#332e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}
+textarea{min-height:90px;resize:vertical}label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#3a1a00}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.light{background:var(--soft);color:var(--ink)}.btn.sm{min-height:34px;padding:0 12px;font-size:14px}.btn.danger{background:var(--bad)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.ok{background:#1f8a4c22;color:var(--ok)}.pill.warn{background:#c27c0e22;color:var(--warn)}.pill.bad{background:#c0392b22;color:var(--bad)}.pill.info{background:#2563a822;color:var(--info)}
+.hide{display:none!important}
+img{max-width:100%}div[style*="overflow:hidden"]>img,.dimg>img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.demo{background:var(--char);color:#f5d9a8;font-size:13px}.demo .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:36px;flex-wrap:wrap}
+.demo nav{display:flex;gap:4px;flex-wrap:wrap}.demo a{padding:4px 12px;border-radius:999px;text-decoration:none}.demo a.on{background:var(--gold);color:#3a1a00;font-weight:700}
+</style>
+<div class="demo"><div class="wrap"><span></span><nav id="sw"><a href="#home" data-m="c">Khách hàng</a><a href="#le-tan" data-m="le-tan">Lễ tân</a><a href="#phuc-vu" data-m="phuc-vu">Phục vụ</a><a href="#bep" data-m="bep">Bếp</a><a href="#admin" data-m="admin">Quản lý</a></nav></div></div>
+
+<!-- ============ CLIENT ============ -->
+<div id="client">
+<style>
+.hdr{position:sticky;top:0;z-index:40;background:var(--red);color:#fff}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}.wm{font-family:Lobster,"Be Vietnam Pro",cursive;font-weight:400;font-size:27px;line-height:1;display:block;letter-spacing:.5px}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;color:var(--red);font-size:17px}
+.logo small{display:block;font-size:11px;font-weight:500;opacity:.75}
+.logo img.lg{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #ffffff55;flex:none}
+.nav{display:flex;gap:2px;margin-left:auto}.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500}.nav a.on,.nav a:hover{background:#ffffff1f}.nav a.on{color:var(--gold)}
+.hdr .acts{display:flex;gap:10px;align-items:center}
+.who{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;cursor:pointer;min-height:44px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.burger{display:none;background:none;border:0;color:#fff;min-height:44px;cursor:pointer}
+@media(max-width:900px){.nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--red2);flex-direction:column;padding:10px}.nav.open{display:flex}.burger{display:block;margin-left:auto}.who span{display:none}.hdr .acts .btn{display:none}}
+main.c{min-height:70vh}
+.sec{padding:64px 0}.sec.alt{background:var(--soft)}.sec.dark{background:var(--red);color:#fff}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px;flex-wrap:wrap}.shead p{margin:0;color:var(--mut)}.sec.dark .shead p{color:#f4d7c8}
+</style>
+<header class="hdr"><div class="wrap">
+ <a class="logo" href="#home"><img class="lg" src="img/logo.png" alt="Logo Lẩu cay Má La"><span><b class="wm">Má La</b><small>Lẩu cay Tứ Xuyên</small></span></a>
+ <button class="burger" id="burger" aria-label="Mở menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+ <nav class="nav" id="cnav">
+  <a href="#home">Trang chủ</a><a href="#menu">Thực đơn</a><a href="#posts">Bài viết</a><a href="#reviews">Đánh giá</a><a href="#booking">Đơn đặt bàn</a>
+ </nav>
+ <div class="acts"><button class="btn gold" data-act="book">Đặt bàn ngay</button><button class="who" id="who"></button></div>
+</div></header>
+<main class="c" id="cmain"></main>
+
+<style>
+.ftr{background:var(--char);color:#e8cfc3;padding:48px 0 28px;font-size:15px}.ftr .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px}.ftr h3{color:#fff;font-size:17px}.ftr p{margin:4px 0}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;box-shadow:0 8px 24px #0005;cursor:pointer;display:grid;place-items:center;animation:bob 2.6s ease-in-out infinite}
+.fab .ic{width:26px;height:26px}@keyframes bob{50%{transform:translateY(-5px)}}
+.cartfab{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;gap:10px;align-items:center;background:var(--gold);color:#3a1a00;border:0;border-radius:999px;padding:0 18px;min-height:52px;font-weight:700;box-shadow:0 8px 24px #0004;cursor:pointer}
+.chat{position:fixed;right:20px;bottom:90px;z-index:61;width:min(370px,calc(100vw - 40px));height:min(520px,calc(100vh - 140px));background:var(--card);border-radius:18px;box-shadow:0 20px 50px #0006;display:flex;flex-direction:column;overflow:hidden}
+.chat header{background:var(--red);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.chat header b{display:block}.chat header small{opacity:.8}.chat header button{background:none;border:0;color:#fff;cursor:pointer;min-height:40px;min-width:40px}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 13px;border-radius:14px;font-size:15px;white-space:pre-line}.msg.b{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}.msg.u{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);margin:0 2px;animation:tp 1s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}@keyframes tp{50%{opacity:.2}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.quick button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat form .btn{padding:0 14px}
+</style>
+<footer class="ftr"><div class="wrap">
+ <div><a class="logo" href="#home" style="color:#fff"><img class="lg" src="img/logo.png" alt="Logo Lẩu cay Má La" style="width:72px;height:72px"><span><b class="wm" style="font-size:30px">Lẩu cay Má La</b></span></a><p style="margin-top:12px">Lẩu cay Tứ Xuyên kiểu Việt – cay tê đúng điệu, ăn là ghiền.</p></div>
+ <div><h3>Liên hệ</h3><p>12 Trịnh Văn Bô, Nam Từ Liêm, Hà Nội</p><p>Hotline: 1900 6868</p><p>Email: hello@malahotpot.vn</p></div>
+ <div><h3>Giờ mở cửa</h3><p>Thứ 2 – Thứ 6: 10:00 – 22:30</p><p>Thứ 7 – CN: 09:00 – 23:00</p></div>
+ <div><h3>Khám phá</h3><p><a href="#menu">Thực đơn</a></p><p><a href="#posts">Tin tức & ưu đãi</a></p><p><a href="#reviews">Đánh giá</a></p></div>
+</div></footer>
+<button class="cartfab hide" id="cartfab"><svg class="ic"><use href="#i-cart"/></svg><span id="cartfabt"></span></button>
+<button class="fab" id="fab" aria-label="Mở chatbot"><svg class="ic"><use href="#i-chat"/></svg></button>
+<div class="chat hide" id="chat">
+ <header><img src="img/logo.png" alt="" style="width:38px;height:38px;border-radius:50%;background:#fff;flex:none"><div style="flex:1"><b>Má La Assistant</b><small>● Hỗ trợ trực tuyến</small></div><button id="chatReset" aria-label="Làm mới"><svg class="ic"><use href="#i-refresh"/></svg></button><button id="chatClose" aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button></header>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"></div>
+ <form id="chatForm"><input id="chatIn" placeholder="Nhập tin nhắn..." autocomplete="off"><button class="btn" aria-label="Gửi"><svg class="ic"><use href="#i-send"/></svg></button></form>
+</div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div id="admin" class="hide">
+<style>
+#admin,#staff{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 36px);background:var(--abg)}#staff.wide{grid-template-columns:minmax(0,1fr)}#staff.wide .side{display:none}
+.side{background:var(--acard);border-right:1px solid var(--aline);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .logo{color:var(--red);padding:4px 8px 16px}.side .logo img{width:46px;height:46px;flex:none}.side .logo .wm{font-size:25px}
+:root[data-theme=dark] .side .logo{color:#f1b7a8}
+.side a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px;color:var(--mut);font-weight:500}
+.side a:hover{background:var(--abg)}.side a.on{background:var(--red);color:#fff}
+.side .grp{font-size:12px;color:var(--mut);padding:14px 12px 4px}
+.atop{display:flex;align-items:center;gap:14px;padding:12px 24px;background:var(--acard);border-bottom:1px solid var(--aline);position:sticky;top:0;z-index:30}
+.atop .crumb{color:var(--mut);font-size:14px}.atop .sp{flex:1}
+.amain{padding:24px;max-width:1400px}
+.atitle{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.atitle h1{font-size:clamp(24px,2.6vw,32px);margin:0}
+.card{background:var(--acard);border:1px solid var(--aline);border-radius:14px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin-bottom:16px}
+.kpi small{color:var(--mut);font-size:13px;font-weight:600}.kpi b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:6px 0}.kpi .d{font-size:13px;font-weight:600}
+.kpi.hero{background:var(--red);color:#fff;border-color:var(--red)}.kpi.hero small{color:#f6cfc4}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.g2e{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr)}}
+.chartbox{position:relative;height:300px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:end}.tools>*{flex:1 1 160px}.tools .q{flex:2 1 240px}.tools label{margin:0 0 4px;font-size:12px;color:var(--mut)}
+.tools input,.tools select{background:var(--acard);border-color:var(--aline)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:10px;border-bottom:1px solid var(--aline);white-space:nowrap}
+.t th.s{cursor:pointer}.t th.s:hover{color:var(--ink)}
+.t td{padding:10px;border-bottom:1px solid var(--aline);vertical-align:middle}
+.t tr:hover td{background:color-mix(in srgb,var(--abg) 60%,transparent)}
+.t .thumb{width:48px;height:48px;border-radius:8px;overflow:hidden;display:block}.t .thumb svg,.t .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.t .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pager{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mut)}.pager div{display:flex;gap:4px}
+.pager button{min-width:36px;min-height:36px;border:1px solid var(--aline);background:var(--acard);border-radius:8px;cursor:pointer;padding:0 10px}.pager button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{border:1px solid var(--aline);background:var(--acard);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;font-weight:600}.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tblgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.tb{border-radius:12px;padding:12px;text-align:center;border:1.5px solid;font-size:13px}.tb b{display:block;font-size:15px}
+.tb.free{background:#1f8a4c14;border-color:#1f8a4c66}.tb.busy{background:#c0392b14;border-color:#c0392b66}.tb.res{background:#c27c0e14;border-color:#c27c0e66}.tb.off{background:#8882;border-color:#8886}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-bottom:12px;font-size:14px}.bars .r i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--abg);overflow:hidden}.bars .r i s{display:block;height:100%;background:var(--red);border-radius:4px}
+@media(max-width:860px){#admin,#staff{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;z-index:70;width:260px;transform:translateX(-100%);transition:.2s}.side.open{transform:none;box-shadow:0 0 40px #0006}.amain{padding:16px}.atop{padding:10px 16px}}
+@media(min-width:861px){#aburger,#sburger{display:none}}
+.sql{background:#1b1420;color:#f3d9ff;border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-x:auto}
+</style>
+<aside class="side" id="side"></aside>
+<div>
+ <div class="atop"><button class="btn light sm" id="aburger" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button><span class="crumb" id="crumb"></span><span class="sp"></span><span class="pill" id="aclock"></span><div class="av" style="background:var(--red);color:#fff">AD</div><b style="font-size:14px">Admin</b></div>
+ <div class="amain" id="amain"></div>
+</div>
+</div>
+
+
+<!-- ============ NHÂN VIÊN: LỄ TÂN / PHỤC VỤ / BẾP ============ -->
+<div id="staff" class="hide">
+<aside class="side" id="sside"></aside>
+<div>
+ <div class="atop"><button class="btn light sm" id="sburger" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button><span id="stopL"></span><span class="sp"></span><span class="pill" id="slive">● Cập nhật trực tiếp</span><span id="suser"></span></div>
+ <div class="amain" id="smain" style="max-width:none"></div>
+</div>
+</div>
+
+<!-- ============ SHARED ============ -->
+<style>
+.modal{position:fixed;inset:0;z-index:90;background:#0009;display:grid;place-items:center;padding:16px;animation:fi .15s}
+.modal>div{background:var(--card);border-radius:18px;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px;position:relative;animation:up .2s}
+.modal>div.wide{width:min(900px,100%)}
+.modal .x{position:absolute;right:12px;top:12px;background:var(--soft);border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+.modal .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(20px);opacity:0}}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 14px}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+.toast{position:fixed;left:50%;top:50px;transform:translateX(-50%);z-index:99;background:var(--char);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px #0005;font-weight:500;animation:up .2s;max-width:calc(100vw - 32px)}
+.toast.bad{background:var(--bad)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}.kv span{color:var(--mut)}
+.lines{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.lines td,.lines th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}.lines .n{text-align:right;white-space:nowrap}
+.imgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.imgs div{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.imgs img{width:100%;height:100%;object-fit:cover}.imgs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:24px;height:24px;background:#000a;color:#fff;cursor:pointer;line-height:1}.imgs em{position:absolute;left:0;bottom:0;right:0;background:var(--red);color:#fff;font-size:11px;text-align:center;font-style:normal}
+</style>
+<div id="modalRoot"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.5-3 4-3s3 1 4 3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="client.js"></script>
+<script src="admin.js"></script>
+<script src="staff.js"></script>
+<script>
+{
+ const mode=h=>h.startsWith('admin')?'admin':/^(le-tan|phuc-vu|bep)/.test(h)?h.split('-').slice(0,h.startsWith('bep')?1:2).join('-'):'c';
+ const route=keep=>{const h=location.hash.slice(1)||'home',m=mode(h);
+  document.getElementById('client').classList.toggle('hide',m!=='c');document.getElementById('admin').classList.toggle('hide',m!=='admin');document.getElementById('staff').classList.toggle('hide',!['le-tan','phuc-vu','bep'].includes(m));
+  for(const a of document.querySelectorAll('#sw a'))a.classList.toggle('on',a.dataset.m===m);
+  if(keep!==true){closeModal();window.scrollTo(0,0)}m==='admin'?Admin.render(h):m==='c'?Client.render(h):Staff.render(h)};
+ addEventListener('hashchange',route);route();
+ const idle=()=>!document.getElementById('mdl')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
+ addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=JSON.parse(e.newValue)}catch(x){return}if(idle()){const y=scrollY;route(true);scrollTo(0,y)}});
+ setInterval(()=>{if(mode(location.hash.slice(1)||'home')!=='c'&&mode(location.hash.slice(1))!=='admin'&&idle()){const y=scrollY;route(true);scrollTo(0,y)}},20000);
+}
+</script>
+</body>
+</html>
